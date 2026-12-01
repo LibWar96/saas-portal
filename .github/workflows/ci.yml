@@ -39,3 +39,25 @@ jobs:
 
       - name: Test
         run: dotnet test --no-build --configuration Release
+
+  docker:
+    name: Docker image (API)
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+
+    steps:
+      - name: Check out code
+        uses: actions/checkout@v7
+
+      - name: Build API image
+        run: docker build --file src/SaasPortal.Api/Dockerfile --tag saas-portal-api:ci .
+
+      - name: Smoke test /health
+        run: |
+          docker run --detach --name api --publish 8080:8080 saas-portal-api:ci
+          for i in $(seq 1 20); do
+            if curl --fail --silent http://localhost:8080/health; then exit 0; fi
+            sleep 1
+          done
+          docker logs api
+          exit 1
