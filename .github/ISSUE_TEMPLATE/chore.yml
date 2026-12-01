@@ -1,0 +1,30 @@
+name: Technical task
+description: Infrastructure, tooling, refactoring or documentation work.
+title: "[Chore]: "
+labels: ["chore"]
+body:
+  - type: textarea
+    id: task
+    attributes:
+      label: Task
+      description: What needs to be done and why?
+    validations:
+      required: true
+  - type: textarea
+    id: done-when
+    attributes:
+      label: Done when
+      placeholder: |
+        - [ ] ...
+    validations:
+      required: true
+  - type: dropdown
+    id: size
+    attributes:
+      label: Size
+      options:
+        - S (under half a day)
+        - M (about one day)
+        - L (two to three days, consider splitting)
+    validations:
+      required: true
