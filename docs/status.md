@@ -2,6 +2,37 @@
 
 Updated at the end of every work session. Paste the latest entry into a new chat to continue.
 
+## 2026-12-08: Sprint 1, foundation and sign-in
+
+### Current sprint and goal
+Sprint 1: a user can register, sign in and call a protected API with a token, and the app has an MUI theme with light and dark mode.
+
+### Done since last time
+- ADR 0002: ASP.NET Core Identity + own JWT access tokens (15 min) and rotating refresh tokens (7 days) (#10)
+- Issue #4 (Register an account) is Ready
+- Design: `docs/design/theme.md` with a WCAG AA checked palette for light and dark mode, Inter, 8 px spacing and radius, MUI v9 (#11)
+- Design: low-fidelity wireframes for sign in, register and the dashboard shell (#12)
+- Dependabot: xunit.v3 4.0.3 to 4.0.4 (#9)
+
+### In progress and next steps
+- Create the remaining sprint 1 stories: sign in (JWT), refresh and sign out, `GET /me`, React app shell with theme, sign-in and register pages, frontend CI job
+- Implement #4 Register an account
+- Still open from sprint 0: secret scanning and push protection, GitHub Projects board
+
+### Decisions (and why)
+- Identity + own JWT instead of `MapIdentityApi` (its tokens are not JWTs, and cookies are awkward across Netlify and Azure domains) or an OIDC server (too much for sprint 1)
+- `warning.main` `#A15C00` and `info.main` `#0270B0` instead of MUI defaults, which fail 4.5:1 contrast on the light background
+- Squash-merge in the GitHub web UI so commits on `main` are signed and verified
+
+### Open questions and risks
+- Learning mini-exercises are paused until the owner resumes them
+- Azure costs: budget alerts before the first deploy
+
+### Links
+- Repo: https://github.com/LibWar96/saas-portal
+- Board: not created yet
+- Live environments: none yet
+
 ## 2026-12-01: Week 1, shared foundation
 
 ### Current sprint and goal
